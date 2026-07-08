@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devtinder-backend
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: devtinder-backend
+
+  template:
+    metadata:
+      labels:
+        app: devtinder-backend
+
+    spec:
+      containers:
+      - name: backend
+        image: dhiraj1337/devtinder-backend:latest
+
+        ports:
+        - containerPort: 7777
+
+        envFrom:
+        - secretRef:
+            name: backend-secret

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+
+metadata:
+  name: backend-service
+
+spec:
+  selector:
+    app: devtinder-backend
+
+  ports:
+  - port: 7777
+    targetPort: 7777
+
+  type: ClusterIP
