@@ -4,7 +4,7 @@ metadata:
   name: devtinder-backend
 
 spec:
-  replicas: 1
+  replicas: 2
 
   selector:
     matchLabels:
@@ -25,4 +25,4 @@ spec:
 
         envFrom:
         - secretRef:
-            name: backend-secret
+            Iname: backend-secret
